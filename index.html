@@ -3,159 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wanabisen · proyectos</title>
-<meta name="description" content="Índice de los proyectos de wanabisen publicados con GitHub Pages">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<title>Hornada · proyectos de wanabisen</title>
+<meta name="description" content="Hornada: proyectos personales y de trabajo de wanabisen, hechos en Castelló.">
+<meta name="theme-color" content="#b4532a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='18' fill='%23b4532a'/><path d='M30 70 Q50 25 70 70' stroke='%23fff3e6' stroke-width='9' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc;
-    --accent:#c2410c; --accent-soft:#fff1e8; --radius:14px;
+    --bg:#f7f2ea;          /* bizcocho cerámico */
+    --tile:#efe7da;
+    --card:#fffdf9;
+    --ink:#231c17;
+    --muted:#6f645a;
+    --line:#e6dccd;
+    --fire:#b4532a;        /* terracota / llama de horno */
+    --fire-soft:#f8e4d6;
+    --glaze:#1f6f78;       /* esmalte azul-verdoso */
+    --glaze-soft:#d9ecec;
+    --shadow:0 1px 2px rgba(35,28,23,.05),0 8px 24px rgba(35,28,23,.06);
+    --r:18px;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#141413; --card:#1e1e1c; --ink:#f1efe9; --muted:#a19f98; --line:#2e2d2a;
-           --accent:#fb923c; --accent-soft:#2a1d14; }
+    :root{
+      --bg:#17130f; --tile:#1d1813; --card:#211b16; --ink:#f3ece2; --muted:#a99c8e; --line:#332a22;
+      --fire:#f0875a; --fire-soft:#3a2216; --glaze:#5cc2c9; --glaze-soft:#14302f;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+    }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:1080px;margin:0 auto;padding:48px 20px 64px}
-  header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
-  h1{margin:0;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
-  h1 span{color:var(--accent)}
-  .sub{margin:6px 0 0;color:var(--muted)}
-  .tools{display:flex;gap:10px;flex-wrap:wrap}
-  input,select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;
-       background:var(--card);color:var(--ink);min-width:0}
-  input{width:240px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-        padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px;
-        transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease}
-  .card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.06)}
-  .card h2{margin:0;font-size:18px;display:flex;gap:8px;align-items:center}
-  .card h2 a{color:inherit;text-decoration:none}
-  .card h2 a::after{content:"";position:absolute;inset:0}
-  .card{position:relative}
-  .emoji{font-size:22px}
-  .desc{margin:0;color:var(--muted);font-size:14.5px;flex:1}
-  .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
-  .tag{background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;font-weight:600}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background-color:var(--bg);
+    /* rejilla de baldosas muy sutil */
+    background-image:
+      linear-gradient(var(--tile) 1px,transparent 1px),
+      linear-gradient(90deg,var(--tile) 1px,transparent 1px);
+    background-size:56px 56px;
+    background-position:-1px -1px;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:clamp(40px,8vw,88px) 22px 56px}
+
+  /* ---------- cabecera ---------- */
+  .hero{margin-bottom:clamp(40px,7vw,72px)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--fire);
+    background:var(--fire-soft);padding:6px 12px;border-radius:999px}
+  .kicker i{width:8px;height:8px;border-radius:50%;background:var(--fire);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--fire) 25%,transparent);animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--fire) 8%,transparent)}}
+  h1{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;
+    font-size:clamp(52px,11vw,112px);line-height:.92;letter-spacing:-.04em;margin:18px 0 14px}
+  h1 .dot{color:var(--fire)}
+  .lead{max-width:560px;font-size:clamp(17px,2vw,19px);color:var(--muted);margin:0}
+  .lead b{color:var(--ink);font-weight:600}
+
+  /* ---------- secciones ---------- */
+  section{margin-top:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;
+    padding-bottom:12px;border-bottom:2px solid var(--line)}
+  .sec-head h2{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:700;
+    font-size:clamp(26px,3.5vw,34px);letter-spacing:-.02em;margin:0}
+  .sec-head .n{font-weight:600;font-size:14px;color:var(--muted)}
+  .sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:14px}
+  #personal{--acc:var(--fire);--acc-soft:var(--fire-soft)}
+  #trabajo{--acc:var(--glaze);--acc-soft:var(--glaze-soft)}
+  .sec-head h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;
+    background:var(--acc);margin-right:12px;vertical-align:2px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+
+  /* ---------- tarjeta = baldosa ---------- */
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);
+    overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--acc)}
+  .card:hover{transform:translateY(-3px);border-color:var(--acc)}
+  .card:focus-within{outline:3px solid var(--acc);outline-offset:3px}
+  .top{display:flex;align-items:center;gap:12px}
+  .icon{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    font-size:24px;background:var(--acc-soft)}
+  .card h3{margin:0;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a::after{content:"";position:absolute;inset:0;z-index:0}
+  .desc{margin:0;color:var(--muted);font-size:15px;flex:1}
+  .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .tag{font-weight:600;color:var(--acc);background:var(--acc-soft);padding:2px 9px;border-radius:999px}
   .code{position:relative;z-index:1;margin-left:auto;color:var(--muted);text-decoration:none;
-        border:1px solid var(--line);padding:2px 8px;border-radius:8px}
-  .code:hover{color:var(--accent);border-color:var(--accent)}
-  .state{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
-  footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
+    font-weight:500;padding:4px 10px;border-radius:9px;border:1px solid var(--line)}
+  .code:hover{color:var(--acc);border-color:var(--acc)}
+  .go{position:relative;z-index:0;font-weight:600;color:var(--acc);font-size:14px}
+  .go::after{content:" →";transition:margin .18s}
+  .card:hover .go::after{margin-left:4px}
+
+  footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;color:var(--muted);font-size:13.5px}
   footer a{color:inherit}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>wanabisen<span>.</span>proyectos</h1>
-      <p class="sub" id="count">Cargando proyectos…</p>
-    </div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="Buscar…" aria-label="Buscar proyecto">
-      <select id="sort" aria-label="Ordenar">
-        <option value="pushed">Más recientes</option>
-        <option value="name">Nombre A–Z</option>
-      </select>
-    </div>
+  <header class="hero">
+    <span class="kicker"><i></i> Recién salido del horno</span>
+    <h1>Hornada<span class="dot">.</span></h1>
+    <p class="lead">Herramientas que hago para <b>casa</b> y para <b>la fábrica</b>: hornos, gas, panes,
+      coches y algún que otro invento. Todo hecho en Castelló.</p>
   </header>
 
-  <main class="grid" id="grid"><div class="state">Cargando…</div></main>
+  <section id="personal">
+    <div class="sec-head"><h2>Personal</h2><span class="n" data-count="personal"></span><p>Casa, cocina y familia</p></div>
+    <div class="grid" data-group="personal"></div>
+  </section>
+
+  <section id="trabajo">
+    <div class="sec-head"><h2>Trabajo</h2><span class="n" data-count="trabajo"></span><p>Planta cerámica</p></div>
+    <div class="grid" data-group="trabajo"></div>
+  </section>
 
   <footer>
-    Lista generada automáticamente: aparece aquí cualquier repositorio público de
-    <a href="https://github.com/wanabisen">github.com/wanabisen</a> con GitHub Pages activado.
+    <span>© <span id="y"></span> wanabisen</span>
+    <a href="https://github.com/wanabisen">github.com/wanabisen</a>
   </footer>
 </div>
 
 <script>
-/* ===== Configuración ===== */
 const USER = "wanabisen";
 
-// Opcional: títulos, iconos o descripciones a mano (si el repo no tiene descripción en GitHub).
-const EXTRA = {
-  // "fermenta":            { title: "Fermenta", emoji: "🥖", desc: "Calculadora de panadería" },
-  // "mantenimiento-coches":{ title: "Mantenimiento coches", emoji: "🚗" },
-};
+/* ===== Proyectos (edita aquí para añadir o quitar) ===== */
+const PROYECTOS = [
+  { repo:"mantenimiento-coches", grupo:"personal", emoji:"🚗", titulo:"Mantenimiento coches",
+    desc:"Previsión del mantenimiento de los coches de casa a partir del registro de gastos." },
+  { repo:"fermenta", grupo:"personal", emoji:"🥖", titulo:"Fermenta",
+    desc:"Calculadora de panadería: porcentajes, hidratación y fermentaciones." },
+  { repo:"tiempo", grupo:"personal", emoji:"🌡️", titulo:"Temperaturas Castelló",
+    desc:"Temperaturas históricas de Castellón desde 1990 y una extrapolación con red neuronal." },
+  { repo:"fakecrafting-landing", grupo:"personal", emoji:"💎", titulo:"The Fake Crafting Co",
+    desc:"Web de la marca de pendientes diseñados, impresos y acabados en Castelló.",
+    url:"https://estoesfake.es/" },
+  { repo:"vicoins", grupo:"personal", emoji:"🪙", titulo:"Vic Coins",
+    desc:"Puntos por las tareas del día para el peque de la casa." },
 
-// Repos con Pages que NO quieres mostrar
-const OCULTAR = [];
+  { repo:"consumogas", grupo:"trabajo", emoji:"🔥", titulo:"Consumo de gas",
+    desc:"Análisis del consumo de gas por hornos y líneas de esmaltado." },
+  { repo:"formaciones", grupo:"trabajo", emoji:"📦", titulo:"PaletForma",
+    desc:"Planificador de carga de palés por capas, con vistas 2D y 3D, pesos y alturas." },
+];
 
-/* ===== Lógica ===== */
-const grid = document.getElementById("grid");
-const count = document.getElementById("count");
-const q = document.getElementById("q");
-const sortSel = document.getElementById("sort");
-let repos = [];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",year:"numeric"});
 
-const fmt = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" });
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const pretty = n => n.replace(/[-_]+/g, " ").replace(/^\w/, c => c.toUpperCase());
-
-async function load() {
-  const KEY = "repos-cache-v1";
-  try {
-    const c = JSON.parse(sessionStorage.getItem(KEY) || "null");
-    if (c && Date.now() - c.t < 10 * 60 * 1000) return c.d;   // caché 10 min
-  } catch (_) {}
-  let all = [], page = 1;
-  while (true) {
-    const r = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}`,
-                          { headers: { Accept: "application/vnd.github+json" } });
-    if (!r.ok) throw new Error(r.status === 403 ? "Límite de la API de GitHub alcanzado; prueba en unos minutos." : "Error " + r.status);
-    const d = await r.json();
-    all = all.concat(d);
-    if (d.length < 100) break;
-    page++;
+function render(info = {}) {
+  for (const grupo of ["personal","trabajo"]) {
+    const items = PROYECTOS.filter(p => p.grupo === grupo);
+    document.querySelector(`[data-count="${grupo}"]`).textContent = items.length;
+    document.querySelector(`[data-group="${grupo}"]`).innerHTML = items.map(p => {
+      const i = info[p.repo] || {};
+      const site = p.url || `https://${USER}.github.io/${p.repo}/`;
+      return `<article class="card">
+        <div class="top">
+          <span class="icon" aria-hidden="true">${p.emoji}</span>
+          <h3><a href="${esc(site)}">${esc(p.titulo)}</a></h3>
+        </div>
+        <p class="desc">${esc(p.desc || i.desc || "")}</p>
+        <div class="meta">
+          ${i.lang ? `<span class="tag">${esc(i.lang)}</span>` : ""}
+          ${i.pushed ? `<span title="Última actualización">⟳ ${fmt.format(new Date(i.pushed))}</span>` : `<span class="go">Abrir</span>`}
+          <a class="code" href="https://github.com/${USER}/${esc(p.repo)}">código</a>
+        </div>
+      </article>`;
+    }).join("");
   }
-  const lite = all
-    .filter(x => x.has_pages && !x.fork && !x.archived
-              && x.name.toLowerCase() !== `${USER}.github.io`
-              && !OCULTAR.includes(x.name))
-    .map(x => ({ name: x.name, desc: x.description, lang: x.language,
-                 pushed: x.pushed_at, url: x.html_url, home: x.homepage }));
-  try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: lite })); } catch (_) {}
-  return lite;
 }
 
-function render() {
-  const term = q.value.trim().toLowerCase();
-  let list = repos.filter(r => {
-    const e = EXTRA[r.name] || {};
-    return !term || [r.name, e.title, r.desc, e.desc, r.lang].join(" ").toLowerCase().includes(term);
-  });
-  list.sort(sortSel.value === "name"
-    ? (a, b) => a.name.localeCompare(b.name, "es")
-    : (a, b) => b.pushed.localeCompare(a.pushed));
-
-  count.textContent = `${repos.length} proyecto${repos.length === 1 ? "" : "s"} publicados`;
-  if (!list.length) { grid.innerHTML = `<div class="state">Nada coincide con “${esc(q.value)}”.</div>`; return; }
-
-  grid.innerHTML = list.map(r => {
-    const e = EXTRA[r.name] || {};
-    const site = r.home && r.home.startsWith("http") ? r.home : `https://${USER}.github.io/${r.name}/`;
-    return `<article class="card">
-      <h2>${e.emoji ? `<span class="emoji">${esc(e.emoji)}</span>` : ""}
-        <a href="${esc(site)}">${esc(e.title || pretty(r.name))}</a></h2>
-      <p class="desc">${esc(e.desc || r.desc || "Sin descripción")}</p>
-      <div class="meta">
-        ${r.lang ? `<span class="tag">${esc(r.lang)}</span>` : ""}
-        <span>Actualizado ${fmt.format(new Date(r.pushed))}</span>
-        <a class="code" href="${esc(r.url)}" title="Ver código">código</a>
-      </div>
-    </article>`;
-  }).join("");
+/* Fechas y lenguaje desde GitHub (si falla, la página se ve igual) */
+async function info() {
+  const KEY = "hornada-info-v1";
+  try { const c = JSON.parse(sessionStorage.getItem(KEY)||"null"); if (c && Date.now()-c.t < 6e5) return c.d; } catch(_){}
+  const r = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100`);
+  if (!r.ok) throw 0;
+  const d = {};
+  for (const x of await r.json()) d[x.name] = { pushed:x.pushed_at, lang:x.language, desc:x.description };
+  try { sessionStorage.setItem(KEY, JSON.stringify({t:Date.now(), d})); } catch(_){}
+  return d;
 }
 
-q.addEventListener("input", render);
-sortSel.addEventListener("change", render);
-
-load().then(d => { repos = d; render(); })
-      .catch(err => { count.textContent = ""; grid.innerHTML = `<div class="state">${esc(err.message)}</div>`; });
+document.getElementById("y").textContent = new Date().getFullYear();
+render();
+info().then(render).catch(()=>{});
 </script>
 </body>
 </html>
